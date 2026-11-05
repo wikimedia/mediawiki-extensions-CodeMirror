@@ -720,6 +720,13 @@ describe( 'themes', () => {
 		expect( $element[ 0 ].classList.contains( 'cm-mw-colorblind-colors' ) ).toBe( false );
 	} );
 
+	it( 'should not offer the themes that style CodeMirror\'s own DOM', () => {
+		expect( controller.rendersEditorView ).toBe( false );
+		expect( controller.themes.themes.has( 'wiked-light' ) ).toBe( false );
+		expect( controller.themes.getOptions().map( ( [ , name ] ) => name ) )
+			.not.toContain( 'wiked' );
+	} );
+
 	it( 'should repaint when the theme is changed through the registry', () => {
 		const isColorblind = () => controller.surfaceView.$element[ 0 ].classList
 			.contains( 'cm-mw-colorblind-colors' );

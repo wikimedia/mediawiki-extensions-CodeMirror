@@ -352,7 +352,8 @@
 			],
 			"styles": [
 				"modes/mediawiki/codemirror.mediawiki.less",
-				"modes/mediawiki/codemirror.mediawiki.colorblind.less"
+				"modes/mediawiki/codemirror.mediawiki.colorblind.less",
+				"modes/mediawiki/codemirror.mediawiki.wiked.less"
 			],
 			"dependencies": [
 				"mediawiki.Title",
@@ -385,6 +386,7 @@
 				"codemirror-prefs-lint-wikilint",
 				"codemirror-prefs-section-references",
 				"codemirror-theme-colorblind",
+				"codemirror-theme-wiked",
 				"parentheses"
 			]
 		},

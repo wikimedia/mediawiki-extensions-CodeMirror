@@ -58,6 +58,7 @@
 	"codemirror-theme-default": "Default",
 	"codemirror-theme-no-highlight": "No highlighting",
 	"codemirror-theme-colorblind": "Colorblind-friendly",
+	"codemirror-theme-wiked": "wikEd",
 	"codemirror-theme-basic": "Basic",
 	"codemirror-theme-github": "GitHub",
 	"codemirror-theme-gruvbox": "Gruvbox",

@@ -271,7 +271,7 @@ class CodeMirror {
 		 *
 		 * @type {CodeMirrorThemes}
 		 */
-		this.themes = new CodeMirrorThemes( this.preferences );
+		this.themes = new CodeMirrorThemes( this.preferences, this.rendersEditorView );
 		/**
 		 * The go-to line panel.
 		 *
@@ -423,6 +423,19 @@ class CodeMirror {
 	 * @stable to override
 	 */
 	get persistPreferences() {
+		return true;
+	}
+
+	/**
+	 * Whether the integration renders an EditorView of its own. An integration that paints the
+	 * tokens onto another editor's text has no CodeMirror DOM, so {@link CodeMirrorThemes} does
+	 * not offer the themes that style it.
+	 *
+	 * @type {boolean}
+	 * @protected
+	 * @stable to override
+	 */
+	get rendersEditorView() {
 		return true;
 	}
 

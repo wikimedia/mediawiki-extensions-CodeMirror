@@ -477,6 +477,16 @@ class CodeMirrorVisualEditorHighlight extends CodeMirrorVisualEditor {
 	}
 
 	/**
+	 * The colors are painted onto VisualEditor's own text, so a theme that styles CodeMirror's
+	 * DOM has nothing to style here.
+	 *
+	 * @inheritDoc
+	 */
+	get rendersEditorView() {
+		return false;
+	}
+
+	/**
 	 * The applied theme: `default`, `colorblind` or `no-highlight` for this mode. Light and
 	 * dark variants are resolved in CSS, so only the base name matters here.
 	 * {@link CodeMirrorThemes} puts it in the state, since its own Extensions are styles for a
@@ -556,7 +566,7 @@ class CodeMirrorVisualEditorHighlight extends CodeMirrorVisualEditor {
 		// initialize() has been through here, so seed it from the same value map. Before
 		// super(), so that bindSurface() sees the theme the user actually chose.
 		this.extensionRegistry.registerFromValueMap(
-			'theme', this, this.getPreference( 'theme' )
+			'theme', this, this.themes.getThemeName()
 		);
 		super.activate();
 	}

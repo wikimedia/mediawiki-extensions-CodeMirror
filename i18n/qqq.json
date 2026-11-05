@@ -67,6 +67,7 @@
 	"codemirror-theme-default": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog.",
 	"codemirror-theme-no-highlight": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog.",
 	"codemirror-theme-colorblind": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog.",
+	"codemirror-theme-wiked": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog. \"wikEd\" is the name of an on-wiki user script and is not translated. See https://en.wikipedia.org/wiki/User:Cacycle/wikEd",
 	"codemirror-theme-basic": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog.",
 	"codemirror-theme-github": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog.",
 	"codemirror-theme-gruvbox": "Label for an option in the 'Editor theme' dropdown of the CodeMirror preferences dialog.",

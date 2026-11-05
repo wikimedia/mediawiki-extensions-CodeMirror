@@ -54,6 +54,27 @@ describe( 'CodeMirrorThemes', () => {
 		expect( view.state.facet( mwThemes.themeFacet ) ).toBe( 'default' );
 	} );
 
+	it( 'omits the themes that need an EditorView when the integration renders none', () => {
+		mockMwConfigGet( {
+			extCodeMirrorConfig: { defaultPreferences: { theme: 'wiked' } }
+		} );
+		const mwPreferences = new CodeMirrorPreferences(
+			new CodeMirrorExtensionRegistry( {} ),
+			'mediawiki',
+			new CodeMirrorKeymap()
+		);
+		expect( new CodeMirrorThemes( mwPreferences ).themes.has( 'wiked-light' ) ).toBe( true );
+
+		const headless = new CodeMirrorThemes( mwPreferences, false );
+		expect( headless.themes.has( 'wiked-light' ) ).toBe( false );
+		expect( headless.themes.has( 'wiked-dark' ) ).toBe( false );
+		expect( headless.themes.has( 'colorblind-light' ) ).toBe( true );
+		expect( headless.getOptions().map( ( [ , name ] ) => name ) )
+			.not.toContain( 'wiked' );
+		// The preference still names it, so the default theme has to take over.
+		expect( headless.getThemeName() ).toBe( 'default' );
+	} );
+
 	it( 'addDarkModeMutationObserver', async () => {
 		document.documentElement.classList.add( 'skin-theme-clientpref-os' );
 		const matchMedia = window.matchMedia;

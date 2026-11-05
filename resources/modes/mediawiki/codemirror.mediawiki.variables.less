@@ -29,6 +29,32 @@
 @colorblind-template-color: #9c3a00;
 @colorblind-variable-color: #009e73;
 
+// wikEd theme (codemirror.mediawiki.wiked.less).
+// Renders as wikEd's #e8e8e8 on white, but stays 50% so selections show through.
+@wiked-background-color: fade( #d1d1d1, 50% );
+@wiked-markup-color: #777;
+@wiked-parameter-color: #666;
+@wiked-link-color: #00a;
+@wiked-extlink-color: #00e;
+@wiked-template-color: #509;
+@wiked-parser-function-color: #f00;
+@wiked-nested-link-color: #66f;
+// Vertical padding on an inline element does not change the line box, so this
+// stretches token backgrounds over the leading without moving any text.
+@wiked-row-fill: 0.1em;
+
+// wikEd has no dark mode of its own. These values keep the wikEd hues, but they
+// are light enough to read on a dark background.
+@wiked-background-color-dark: fade( #fff, 9% );
+@wiked-text-color-dark: #fff;
+@wiked-markup-color-dark: #9a9a9a;
+@wiked-parameter-color-dark: #b3b3b3;
+@wiked-link-color-dark: #79a6ff;
+@wiked-extlink-color-dark: #8cc4ff;
+@wiked-template-color-dark: #c49bff;
+@wiked-parser-function-color-dark: #ff7b7b;
+@wiked-nested-link-color-dark: #a3b8ff;
+
 // Background tint for nested template/extension/link regions, blended by nesting depth.
 .ground( @template: 0, @ext: 0, @link: 0 ) {
 	@template-shade: fade( @template-background-color, 4% * @template );

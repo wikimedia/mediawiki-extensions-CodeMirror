@@ -2,6 +2,7 @@
 	"themes": [
 		"default",
 		"colorblind",
+		"wiked",
 		"no-highlight"
 	],
 	"playground": "== Try it ==\nType wikitext here to see how it is highlighted.\n\n'''Bold''' and ''italic'', a [[Help:Link|link]], an https://example.org free link,\na {{template|parameter=value}}, a {{#if:x|yes|no}} parser function and a <ref name=\"source\">{{cite web|url=https://example.org}}</ref>.\n\n{| class=\"wikitable\"\n|+ Caption\n! Header !! Header\n|-\n| Cell || Cell\n|}\n",

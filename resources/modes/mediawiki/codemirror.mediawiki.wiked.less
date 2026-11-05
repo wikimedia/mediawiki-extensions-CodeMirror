@@ -1,0 +1,357 @@
+/*
+ * This style sheet overrides colors in mediawiki.less to match the wikEd color scheme.
+ * See https://en.wikipedia.org/wiki/User:Cacycle/wikEd
+ * Backgrounds stay semi-transparent so the selection shows through them.
+ * wikEd has no dark mode, so each rule that mediawiki.less darkens needs a .darkmode() here.
+ */
+@import '../../codemirror.mixins.less';
+@import 'codemirror.mediawiki.variables.less';
+
+.cm-mw-theme-wiked {
+	/* Inherited by the text that no token covers. */
+	color: #000;
+	.darkmode( color, @wiked-text-color-dark );
+
+	/* Inherited, not set on .cm-content, so the VisualEditor rule that aligns the
+	   overlay with the surface still wins. It also fixes the leading that
+	   @wiked-row-fill has to cover. */
+	line-height: 1.2;
+
+	/* misc */
+	.cm-mw-comment {
+		padding-block: @wiked-row-fill;
+		color: #000;
+		background-color: fade( #fff0d0, 50% );
+		.darkmode( color, @wiked-text-color-dark );
+		.darkmode( background-color, fade( #ffdc8a, 12% ) );
+	}
+	.cm-mw-html-entity {
+		color: #000;
+		background-color: @wiked-background-color;
+		.darkmode( color, @wiked-text-color-dark );
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-apostrophes {
+		color: @wiked-markup-color;
+		.darkmode( color, @wiked-markup-color-dark );
+	}
+	.cm-mw-section-header {
+		color: #000;
+		font-weight: bold;
+		.darkmode( color, @wiked-text-color-dark );
+	}
+	/* wikEd shows all heading levels at the plain font size, in bold. */
+	.cm-mw-section-1,
+	.cm-mw-section-1 ~ *,
+	.cm-mw-section-2,
+	.cm-mw-section-2 ~ * {
+		font-size: inherit;
+		font-weight: bold;
+	}
+	.cm-mw-list,
+	.cm-mw-indenting {
+		color: #000;
+		background-color: @wiked-background-color;
+		.darkmode( color, @wiked-text-color-dark );
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-double-underscore {
+		color: @wiked-parameter-color;
+		background-color: @wiked-background-color;
+		.darkmode( color, @wiked-parameter-color-dark );
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-signature {
+		color: @wiked-parser-function-color;
+		background-color: transparent;
+		.darkmode( color, @wiked-parser-function-color-dark );
+		.darkmode( background-color, transparent );
+	}
+	.cm-mw-redirect {
+		color: #c00;
+		background-color: transparent;
+		.darkmode( color, #ff8585 );
+		.darkmode( background-color, transparent );
+	}
+	.cm-mw-hr {
+		color: #fff;
+		background-color: fade( @wiked-parameter-color, 50% );
+		.darkmode( color, #fff );
+		.darkmode( background-color, fade( @wiked-parameter-color-dark, 40% ) );
+	}
+	.cm-mw-error {
+		color: #000;
+		background-color: fade( #fcc, 50% );
+		.darkmode( color, @wiked-text-color-dark );
+		.darkmode( background-color, fade( #ff6b6b, 28% ) );
+	}
+
+	/* tags */
+	.cm-mw-exttag-name,
+	.cm-mw-exttag-bracket,
+	.cm-mw-exttag-attribute,
+	.cm-mw-exttag-attribute-value {
+		background-color: @wiked-background-color;
+		padding-block: @wiked-row-fill;
+		font-weight: normal;
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-exttag-name,
+	.cm-mw-exttag-bracket,
+	.cm-mw-exttag-attribute {
+		color: #444;
+		.darkmode( color, #bdbdbd );
+	}
+	.cm-mw-exttag-attribute-value {
+		color: #000;
+		.darkmode( color, @wiked-text-color-dark );
+	}
+	/* The token rules below override this color. */
+	.cm-mw-tag-ref {
+		padding-block: @wiked-row-fill;
+		color: @wiked-parameter-color;
+		background-color: @wiked-background-color;
+		.darkmode( color, @wiked-parameter-color-dark );
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+
+	/* templates */
+	.cm-mw-template-name {
+		color: @wiked-template-color;
+		font-weight: normal;
+		.darkmode( color, @wiked-template-color-dark );
+	}
+	.cm-mw-template,
+	.cm-mw-template-argument-name {
+		color: @wiked-parameter-color;
+		font-weight: normal;
+		.darkmode( color, @wiked-parameter-color-dark );
+	}
+	.cm-mw-template-bracket,
+	.cm-mw-template-delimiter,
+	.cm-mw-parserfunction-bracket {
+		color: @wiked-markup-color;
+		font-weight: normal;
+		.darkmode( color, @wiked-markup-color-dark );
+	}
+
+	/* variables */
+	.cm-mw-templatevariable,
+	.cm-mw-templatevariable-bracket,
+	.cm-mw-templatevariable-delimiter {
+		color: #000;
+		font-weight: normal;
+		.darkmode( color, @wiked-text-color-dark );
+	}
+	.cm-mw-templatevariable-name {
+		color: #900;
+		font-weight: normal;
+		.darkmode( color, #ff9b9b );
+	}
+
+	/* parser functions */
+	.cm-mw-parserfunction-name,
+	.cm-mw-parserfunction-delimiter,
+	.cm-mw-conversion-bracket,
+	.cm-mw-conversion-delimiter,
+	.cm-mw-conversion-flag,
+	.cm-mw-conversion-lang {
+		color: @wiked-parser-function-color;
+		.darkmode( color, @wiked-parser-function-color-dark );
+	}
+	/* wikEd paints a parser function as a template, with only the name in red. */
+	.cm-mw-parserfunction {
+		color: @wiked-template-color;
+		.darkmode( color, @wiked-template-color-dark );
+	}
+
+	/* links */
+	.cm-mw-link,
+	.cm-mw-link-tosection,
+	.cm-mw-link-text {
+		color: @wiked-link-color;
+		font-weight: bold;
+		.darkmode( color, @wiked-link-color-dark );
+	}
+	.cm-mw-link-pagename:not( .cm-mw-strong ) {
+		color: @wiked-link-color;
+		font-weight: bold;
+		.darkmode( color, @wiked-link-color-dark );
+	}
+	/* wikEd bolds what renders: the label of a piped link, else the page name. */
+	.cm-mw-link-pagename:has( + .cm-mw-link-delimiter ),
+	.cm-mw-link-pagename:has( + .cm-mw-link + .cm-mw-link-tosection + .cm-mw-link-delimiter ),
+	.cm-mw-link:has( + .cm-mw-link-tosection + .cm-mw-link-delimiter ),
+	.cm-mw-link-tosection:has( + .cm-mw-link-delimiter ) {
+		font-weight: normal;
+	}
+	.cm-mw-link-bracket,
+	.cm-mw-link-delimiter,
+	.cm-mw-extlink-bracket {
+		color: @wiked-markup-color;
+		font-weight: normal;
+		.darkmode( color, @wiked-markup-color-dark );
+	}
+	.cm-mw-extlink-protocol,
+	.cm-mw-free-extlink-protocol,
+	.cm-mw-extlink-text {
+		color: @wiked-extlink-color;
+		font-weight: bold;
+		.darkmode( color, @wiked-extlink-color-dark );
+	}
+	.cm-mw-extlink:not( .cm-mw-strong ),
+	.cm-mw-free-extlink:not( .cm-mw-strong ) {
+		color: @wiked-extlink-color;
+		font-weight: normal;
+		.darkmode( color, @wiked-extlink-color-dark );
+	}
+	.cm-mw-image-parameter {
+		color: @wiked-parameter-color;
+		.darkmode( color, @wiked-parameter-color-dark );
+	}
+
+	/* links inside a template or an extension tag */
+	.cm-mw-ext-link-ground,
+	.cm-mw-ext2-link-ground,
+	.cm-mw-ext3-link-ground,
+	.cm-mw-template-ext-link-ground,
+	.cm-mw-template-ext2-link-ground,
+	.cm-mw-template-ext3-link-ground,
+	.cm-mw-template-link-ground,
+	.cm-mw-template2-ext-link-ground,
+	.cm-mw-template2-ext2-link-ground,
+	.cm-mw-template2-ext3-link-ground,
+	.cm-mw-template2-link-ground,
+	.cm-mw-template3-ext-link-ground,
+	.cm-mw-template3-ext2-link-ground,
+	.cm-mw-template3-ext3-link-ground,
+	.cm-mw-template3-link-ground {
+		&.cm-mw-link,
+		&.cm-mw-link-pagename,
+		&.cm-mw-link-text,
+		&.cm-mw-link-tosection,
+		&.cm-mw-extlink,
+		&.cm-mw-extlink-protocol,
+		&.cm-mw-extlink-text,
+		&.cm-mw-free-extlink,
+		&.cm-mw-free-extlink-protocol {
+			color: @wiked-nested-link-color;
+			font-weight: normal;
+			.darkmode( color, @wiked-nested-link-color-dark );
+		}
+	}
+
+	/* tables */
+	.cm-mw-table-bracket,
+	.cm-mw-table-delimiter {
+		color: #888;
+		background-color: fade( #ccc, 50% );
+		.darkmode( color, #b0b0b0 );
+		.darkmode( background-color, fade( #fff, 12% ) );
+	}
+	.cm-mw-table-definition {
+		color: @wiked-parameter-color;
+		.darkmode( color, @wiked-parameter-color-dark );
+	}
+	.cm-mw-table-definition-value {
+		color: #888;
+		.darkmode( color, #b0b0b0 );
+	}
+	.cm-mw-table-caption {
+		color: #000;
+		.darkmode( color, @wiked-text-color-dark );
+	}
+
+	/* flat background for templates and extension tags, in place of the nesting tint */
+	.cm-mw-exttag,
+	.cm-mw-ext-ground,
+	.cm-mw-ext-link-ground,
+	.cm-mw-ext2-ground,
+	.cm-mw-ext2-link-ground,
+	.cm-mw-ext3-ground,
+	.cm-mw-ext3-link-ground,
+	.cm-mw-template-ext-ground,
+	.cm-mw-template-ext-link-ground,
+	.cm-mw-template-ext2-ground,
+	.cm-mw-template-ext2-link-ground,
+	.cm-mw-template-ext3-ground,
+	.cm-mw-template-ext3-link-ground,
+	.cm-mw-template-ground,
+	.cm-mw-template-link-ground,
+	.cm-mw-template2-ext-ground,
+	.cm-mw-template2-ext-link-ground,
+	.cm-mw-template2-ext2-ground,
+	.cm-mw-template2-ext2-link-ground,
+	.cm-mw-template2-ext3-ground,
+	.cm-mw-template2-ext3-link-ground,
+	.cm-mw-template2-ground,
+	.cm-mw-template2-link-ground,
+	.cm-mw-template3-ext-ground,
+	.cm-mw-template3-ext-link-ground,
+	.cm-mw-template3-ext2-ground,
+	.cm-mw-template3-ext2-link-ground,
+	.cm-mw-template3-ext3-ground,
+	.cm-mw-template3-ext3-link-ground,
+	.cm-mw-template3-ground,
+	.cm-mw-template3-link-ground {
+		background-color: @wiked-background-color;
+		padding-block: @wiked-row-fill;
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-link-ground {
+		background-color: transparent;
+	}
+
+	/* Region backgrounds, from the outermost to the innermost. */
+	/* Contents of any extension tag, which match the brackets of the tag itself.
+	   The tag names come from the wiki, so match the pattern instead of a list. */
+	[ class*='cm-mw-tag-' ] {
+		background-color: @wiked-background-color;
+		padding-block: @wiked-row-fill;
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-file-ground {
+		padding-block: @wiked-row-fill;
+		background-color: fade( #c7ff95, 60% );
+		.darkmode( background-color, fade( #9dff5c, 14% ) );
+	}
+	.cm-mw-file-ground.cm-mw-link-pagename {
+		color: @wiked-extlink-color;
+		font-weight: normal;
+		.darkmode( color, @wiked-extlink-color-dark );
+	}
+	/* Free text in a file link is the caption, not a link label. */
+	.cm-mw-file-ground.cm-mw-link-text {
+		color: #000;
+		font-weight: normal;
+		.darkmode( color, @wiked-text-color-dark );
+	}
+	/* A ref inside a file link keeps the ref background. */
+	.cm-mw-file-ground.cm-mw-tag-ref {
+		background-color: @wiked-background-color;
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+	.cm-mw-tag-pre {
+		padding-block: @wiked-row-fill;
+		background-color: fade( #f8e8e0, 50% );
+		.darkmode( background-color, fade( #ffb48f, 11% ) );
+	}
+	.cm-mw-tag-nowiki {
+		padding-block: @wiked-row-fill;
+		background-color: fade( #f8e8e8, 50% );
+		.darkmode( background-color, fade( #ff9e9e, 11% ) );
+	}
+	/* An HTML tag is the innermost region, so this comes after the others. wikEd also
+	   covers the text between the tags, which our parser does not mark. */
+	.cm-mw-htmltag-name,
+	.cm-mw-htmltag-bracket,
+	.cm-mw-htmltag-attribute,
+	.cm-mw-htmltag-attribute-value {
+		color: @wiked-markup-color;
+		background-color: @wiked-background-color;
+		padding-block: @wiked-row-fill;
+		font-weight: normal;
+		.darkmode( color, @wiked-markup-color-dark );
+		.darkmode( background-color, @wiked-background-color-dark );
+	}
+}

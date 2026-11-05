@@ -19,6 +19,17 @@ const vsCodeLight = require( './codemirror.theme.vscode-light.js' );
 const vsCodeDark = require( './codemirror.theme.vscode-dark.js' );
 
 /**
+ * Themes that style CodeMirror's own DOM, and so do nothing in an integration that renders no
+ * EditorView. {@link CodeMirrorThemes#themes} leaves them out there, and
+ * {@link CodeMirrorThemes#getThemeName} then falls back to the default theme for a user who
+ * chose one of them elsewhere.
+ *
+ * @type {string[]}
+ * @private
+ */
+const EDITOR_VIEW_THEMES = [ 'wiked' ];
+
+/**
  * @type {Facet}
  * @private
  */
@@ -41,12 +52,15 @@ class CodeMirrorThemes {
 
 	/**
 	 * @param {CodeMirrorPreferences} preferences
+	 * @param {boolean} [rendersEditorView=true] Whether the integration renders an EditorView.
 	 * @internal
 	 * @hideconstructor
 	 */
-	constructor( preferences ) {
+	constructor( preferences, rendersEditorView = true ) {
 		/** @type {CodeMirrorPreferences} */
 		this.preferences = preferences;
+		/** @type {boolean} */
+		this.rendersEditorView = rendersEditorView;
 		/** @type {CodeMirrorExtensionRegistry} */
 		this.extensionRegistry = preferences.extensionRegistry;
 		/**
@@ -104,11 +118,11 @@ class CodeMirrorThemes {
 
 	/**
 	 * The theme to apply. This is the preference, unless it names a theme that the
-	 * current mode does not offer, in which case it is the default theme. A wiki can
-	 * set any theme as the default for wikitext, where only a few are available.
+	 * current mode or integration does not offer, in which case it is the default theme. A wiki
+	 * can set any theme as the default for wikitext, where only a few are available.
 	 *
 	 * @return {string}
-	 * @private
+	 * @internal
 	 */
 	getThemeName() {
 		const theme = this.preferences.getPreference( 'theme' );
@@ -128,7 +142,7 @@ class CodeMirrorThemes {
 
 		let entries;
 
-		// For now, the MW mode only allows for default, colorblind, and no highlighting.
+		// For now, the MW mode only allows for default, colorblind, wikEd, and no highlighting.
 		if ( this.preferences.mode === 'mediawiki' ) {
 			const colorblindTheme = EditorView.contentAttributes.of( {
 				class: 'cm-mw-colorblind-colors'
@@ -139,6 +153,8 @@ class CodeMirrorThemes {
 				[ 'default-dark', [] ],
 				[ 'colorblind-light', colorblindTheme ],
 				[ 'colorblind-dark', colorblindTheme ],
+				[ 'wiked-light', [] ],
+				[ 'wiked-dark', [] ],
 				[ 'no-highlight-light', [] ],
 				[ 'no-highlight-dark', [] ]
 			];
@@ -165,6 +181,12 @@ class CodeMirrorThemes {
 				[ 'vscode-light', vsCodeLight ],
 				[ 'vscode-dark', vsCodeDark ]
 			];
+		}
+
+		if ( !this.rendersEditorView ) {
+			entries = entries.filter( ( [ name ] ) => !EDITOR_VIEW_THEMES.includes(
+				name.replace( /-(light|dark)$/, '' )
+			) );
 		}
 
 		// Loop through and add an editor attributes class for theme,
