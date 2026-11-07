@@ -41,13 +41,14 @@ const MAX_PARSE_PASSES = 100;
 const VIEWPORT_PADDING = 100;
 
 /**
- * Class added to the VE surface to scope the colorblind `::highlight()` overrides. It is the
- * class that {@link CodeMirrorThemes} puts on `.cm-editor` for the same theme.
+ * Prefix of the class that scopes a theme's `::highlight()` overrides. {@link CodeMirrorThemes}
+ * puts the same class on `.cm-editor`, which does not exist here, so the controller puts it on
+ * the VE surface.
  *
  * @type {string}
  * @private
  */
-const COLORBLIND_CLASS = 'cm-mw-theme-colorblind';
+const THEME_CLASS_PREFIX = 'cm-mw-theme-';
 
 /**
  * Class added to the VE surface while the `highlightRefs` preference is on. The EditorView
@@ -593,9 +594,7 @@ class CodeMirrorVisualEditorHighlight extends CodeMirrorVisualEditor {
 			// Before the viewport pass below, so it draws nothing until the window closes.
 			this.suspendHighlights();
 		}
-		if ( this.theme === 'colorblind' ) {
-			this.surfaceView.$element.addClass( COLORBLIND_CLASS );
-		}
+		this.setThemeClass( this.theme );
 		if ( this.viewportPassEnabled ) {
 			this.bindSyntaxListeners();
 			this.scheduleRefresh();
@@ -620,9 +619,7 @@ class CodeMirrorVisualEditorHighlight extends CodeMirrorVisualEditor {
 		this.unbindSyntaxListeners();
 		this.surface.getModel().off( 'select', this.scheduleBracketMatchBound );
 		this.surface.getModel().off( 'select', this.updateActiveLineBound );
-		if ( this.theme === 'colorblind' ) {
-			this.surfaceView.$element.removeClass( COLORBLIND_CLASS );
-		}
+		this.setThemeClass( null );
 		this.surfaceView.$element.removeClass( REFS_CLASS );
 
 		if ( this.frameHandle ) {
@@ -701,9 +698,7 @@ class CodeMirrorVisualEditorHighlight extends CodeMirrorVisualEditor {
 	 * @private
 	 */
 	applyTheme() {
-		this.surfaceView.$element.toggleClass(
-			COLORBLIND_CLASS, this.theme === 'colorblind'
-		);
+		this.setThemeClass( this.theme );
 		if ( this.syntaxHighlightingEnabled ) {
 			this.bindSyntaxListeners();
 			this.scheduleRefresh();
@@ -717,6 +712,28 @@ class CodeMirrorVisualEditorHighlight extends CodeMirrorVisualEditor {
 			this.unbindSyntaxListeners();
 			this.clearAllHighlights();
 			this.clearHeadings();
+		}
+	}
+
+	/**
+	 * Put the class for a theme on the VE surface, and remove the class of the theme before it.
+	 *
+	 * @param {string|null} theme The theme name, or null for no theme class.
+	 * @private
+	 */
+	setThemeClass( theme ) {
+		const element = this.surfaceView.$element[ 0 ];
+		for ( const className of [ ...element.classList ] ) {
+			if ( className.startsWith( THEME_CLASS_PREFIX ) ) {
+				element.classList.remove( className );
+			}
+		}
+		if ( theme ) {
+			// The following CSS classes may be used here:
+			// * cm-mw-theme-default
+			// * cm-mw-theme-colorblind
+			// * cm-mw-theme-no-highlight
+			element.classList.add( THEME_CLASS_PREFIX + theme );
 		}
 	}
 

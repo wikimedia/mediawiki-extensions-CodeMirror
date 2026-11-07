@@ -59,7 +59,7 @@ const getMockSurface = ( doc = '' ) => {
 		} )
 	};
 	const surfaceView = {
-		// The controller scopes the colorblind theme by adding a class here.
+		// The controller scopes the theme by adding a class here.
 		$element: $( '<div>' ),
 		// The open-links handler binds to this and marks it while a link is under the pointer,
 		// and the inherited initialize() goes by it to restore focus.
@@ -681,6 +681,8 @@ describe( 'themes', () => {
 		expect( controller.theme ).toBe( 'default' );
 		expect( controller.syntaxHighlightingEnabled ).toBe( true );
 		controller.activate();
+		expect( surface.view.$element[ 0 ].classList.contains( 'cm-mw-theme-default' ) )
+			.toBe( true );
 		expect( surface.view.$element[ 0 ].classList.contains( 'cm-mw-theme-colorblind' ) )
 			.toBe( false );
 	} );
@@ -710,14 +712,16 @@ describe( 'themes', () => {
 			.toHaveBeenCalledWith( 'precommit', expect.any( Function ) );
 	} );
 
-	it( 'should scope the colorblind theme with a class on the VE surface', () => {
+	it( 'should scope the theme with a class on the VE surface', () => {
 		const themed = newThemedController( 'colorblind' );
 		const $element = themed.surface.getView().$element;
+		const themeClasses = () => [ ...$element[ 0 ].classList ]
+			.filter( ( name ) => name.startsWith( 'cm-mw-theme-' ) );
 		expect( themed.syntaxHighlightingEnabled ).toBe( true );
 		themed.activate();
-		expect( $element[ 0 ].classList.contains( 'cm-mw-theme-colorblind' ) ).toBe( true );
+		expect( themeClasses() ).toStrictEqual( [ 'cm-mw-theme-colorblind' ] );
 		themed.deactivate();
-		expect( $element[ 0 ].classList.contains( 'cm-mw-theme-colorblind' ) ).toBe( false );
+		expect( themeClasses() ).toStrictEqual( [] );
 	} );
 
 	it( 'should not offer the themes that style CodeMirror\'s own DOM', () => {
@@ -728,19 +732,19 @@ describe( 'themes', () => {
 	} );
 
 	it( 'should repaint when the theme is changed through the registry', () => {
-		const isColorblind = () => controller.surfaceView.$element[ 0 ].classList
-			.contains( 'cm-mw-theme-colorblind' );
+		const themeClass = () => [ ...controller.surfaceView.$element[ 0 ].classList ]
+			.find( ( name ) => name.startsWith( 'cm-mw-theme-' ) );
 		controller.activate();
 		expect( controller.theme ).toBe( 'default' );
-		expect( isColorblind() ).toBe( false );
+		expect( themeClass() ).toBe( 'cm-mw-theme-default' );
 
 		controller.preferences.setPreference( 'theme', 'colorblind', controller );
 		expect( controller.theme ).toBe( 'colorblind' );
-		expect( isColorblind() ).toBe( true );
+		expect( themeClass() ).toBe( 'cm-mw-theme-colorblind' );
 
 		controller.preferences.setPreference( 'theme', 'no-highlight', controller );
 		expect( controller.syntaxHighlightingEnabled ).toBe( false );
-		expect( isColorblind() ).toBe( false );
+		expect( themeClass() ).toBe( 'cm-mw-theme-no-highlight' );
 	} );
 } );
 
