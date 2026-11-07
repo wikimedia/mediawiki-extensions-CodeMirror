@@ -681,7 +681,7 @@ describe( 'themes', () => {
 		expect( controller.theme ).toBe( 'default' );
 		expect( controller.syntaxHighlightingEnabled ).toBe( true );
 		controller.activate();
-		expect( surface.view.$element[ 0 ].classList.contains( 'cm-mw-colorblind-colors' ) )
+		expect( surface.view.$element[ 0 ].classList.contains( 'cm-mw-theme-colorblind' ) )
 			.toBe( false );
 	} );
 
@@ -715,9 +715,9 @@ describe( 'themes', () => {
 		const $element = themed.surface.getView().$element;
 		expect( themed.syntaxHighlightingEnabled ).toBe( true );
 		themed.activate();
-		expect( $element[ 0 ].classList.contains( 'cm-mw-colorblind-colors' ) ).toBe( true );
+		expect( $element[ 0 ].classList.contains( 'cm-mw-theme-colorblind' ) ).toBe( true );
 		themed.deactivate();
-		expect( $element[ 0 ].classList.contains( 'cm-mw-colorblind-colors' ) ).toBe( false );
+		expect( $element[ 0 ].classList.contains( 'cm-mw-theme-colorblind' ) ).toBe( false );
 	} );
 
 	it( 'should not offer the themes that style CodeMirror\'s own DOM', () => {
@@ -729,7 +729,7 @@ describe( 'themes', () => {
 
 	it( 'should repaint when the theme is changed through the registry', () => {
 		const isColorblind = () => controller.surfaceView.$element[ 0 ].classList
-			.contains( 'cm-mw-colorblind-colors' );
+			.contains( 'cm-mw-theme-colorblind' );
 		controller.activate();
 		expect( controller.theme ).toBe( 'default' );
 		expect( isColorblind() ).toBe( false );

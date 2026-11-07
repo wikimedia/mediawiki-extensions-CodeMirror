@@ -41,13 +41,13 @@ const MAX_PARSE_PASSES = 100;
 const VIEWPORT_PADDING = 100;
 
 /**
- * Class added to the VE surface to scope the colorblind `::highlight()` overrides. Named to
- * match what {@link CodeMirrorThemes} puts on `.cm-content` for the same theme.
+ * Class added to the VE surface to scope the colorblind `::highlight()` overrides. It is the
+ * class that {@link CodeMirrorThemes} puts on `.cm-editor` for the same theme.
  *
  * @type {string}
  * @private
  */
-const COLORBLIND_CLASS = 'cm-mw-colorblind-colors';
+const COLORBLIND_CLASS = 'cm-mw-theme-colorblind';
 
 /**
  * Class added to the VE surface while the `highlightRefs` preference is on. The EditorView

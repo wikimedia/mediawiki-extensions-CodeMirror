@@ -335,11 +335,11 @@
 
 /*
  * Colorblind theme. Mirrors codemirror.mediawiki.colorblind.less (keep in sync), which the
- * EditorView integration scopes with .cm-mw-colorblind-colors on .cm-content; there is no
- * .cm-content here, so the controller puts that class on the VE surface instead. The
- * 'no-highlight' theme is handled in JS, by not drawing at all.
+ * EditorView integration scopes with the same class on .cm-editor; there is no .cm-editor
+ * here, so the controller puts the class on the VE surface instead. The 'no-highlight'
+ * theme is handled in JS, by not drawing at all.
  */
-.cm-mw-colorblind-colors {
+.cm-mw-theme-colorblind {
 	/* misc */
 	::highlight( visualeditor-syntax-cm-mw-section-header ),
 	::highlight( visualeditor-syntax-cm-mw-list ),

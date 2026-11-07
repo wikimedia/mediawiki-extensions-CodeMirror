@@ -144,15 +144,13 @@ class CodeMirrorThemes {
 
 		// For now, the MW mode only allows for default, colorblind, wikEd, and no highlighting.
 		if ( this.preferences.mode === 'mediawiki' ) {
-			const colorblindTheme = EditorView.contentAttributes.of( {
-				class: 'cm-mw-colorblind-colors'
-			} );
+			// Every theme here is pure Less, scoped by the cm-mw-theme-* class added below.
 			// Light and dark modes are controlled by CSS, so the definitions are identical.
 			entries = [
 				[ 'default-light', [] ],
 				[ 'default-dark', [] ],
-				[ 'colorblind-light', colorblindTheme ],
-				[ 'colorblind-dark', colorblindTheme ],
+				[ 'colorblind-light', [] ],
+				[ 'colorblind-dark', [] ],
 				[ 'wiked-light', [] ],
 				[ 'wiked-dark', [] ],
 				[ 'no-highlight-light', [] ],
