@@ -163,7 +163,16 @@ class CodeMirrorSearch extends CodeMirrorPanel {
 					const endCoords = view.coordsAtPos( range.to );
 					const isInViewport = startCoords && startCoords.top >= scrollRect.top &&
 						endCoords && endCoords.bottom <= scrollRect.bottom;
-					return EditorView.scrollIntoView( range, { y: isInViewport ? 'nearest' : 'center' } );
+					if ( !isInViewport ) {
+						// T417784: center the match vertically without scrolling the page.
+						const { scrollDOM } = view,
+							{ clientHeight } = scrollDOM,
+							{ top, height } = view.lineBlockAt( range.head );
+						if ( height < clientHeight - 10 ) {
+							scrollDOM.scrollTop = top + ( height - clientHeight ) / 2;
+						}
+					}
+					return EditorView.scrollIntoView( range, { y: 'nearest' } );
 				}
 			} ),
 			keymap.of( [
@@ -204,20 +213,7 @@ class CodeMirrorSearch extends CodeMirrorPanel {
 				this.searchPanelKeymap.regexp,
 				this.searchPanelKeymap.wholeWord,
 				this.searchPanelKeymap.replaceFocus
-			] ),
-			EditorView.scrollHandler.of( ( view, { head }, options ) => {
-				if ( options.x === 'nearest' && options.y === 'center' ) {
-					// T417784: prevent page scrolling when centering the match vertically.
-					const { scrollDOM } = view,
-						{ clientHeight } = scrollDOM,
-						{ top, height } = view.lineBlockAt( head );
-					if ( height < clientHeight - options.yMargin * 2 ) {
-						scrollDOM.scrollTop = top + ( height - clientHeight ) / 2;
-					}
-					options.y = 'nearest';
-				}
-				return false;
-			} )
+			] )
 		];
 	}
 

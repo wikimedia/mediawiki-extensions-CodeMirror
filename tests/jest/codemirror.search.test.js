@@ -27,6 +27,13 @@ describe( 'CodeMirrorSearch', () => {
 		expect( cmSearch.panel ).toHaveProperty( 'dom' );
 	} );
 
+	it( 'should not intercept scrolling requested by other extensions', () => {
+		const state = EditorState.create( {
+			extensions: new CodeMirrorSearch( keyMap ).extension
+		} );
+		expect( state.facet( EditorView.scrollHandler ) ).toHaveLength( 0 );
+	} );
+
 	it( 'should disable replacement fields if the textarea is read-only', () => {
 		const cmSearch = new CodeMirrorSearch( keyMap );
 		cmSearch.view = new EditorView();
