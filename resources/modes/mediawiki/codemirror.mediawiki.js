@@ -610,19 +610,19 @@ class CodeMirrorMediaWiki extends CodeMirrorMode {
 		}
 		if ( stream.eatSpace() || stream.peek() === '<' ) {
 			state.tokenize = this.inExternalLinkText.bind( this );
-			return this.makeStyle( '', state );
+			return this.makeLocalStyle( '', state );
 		}
-		if ( stream.match( /^[^\s\]{&~'<]+/ ) || stream.eatSpace() ) {
-			if ( stream.peek() === '\'' ) {
-				if ( stream.match( '\'\'', false ) ) {
-					state.tokenize = this.inExternalLinkText.bind( this );
-				} else {
-					stream.next();
-				}
-			}
-			return this.makeStyle( mwModeConfig.tags.extLink, state );
+		if ( stream.eat( '&' ) ) {
+			return this.makeLocalStyle(
+				this.eatHtmlEntity( stream, mwModeConfig.tags.extLink ),
+				state
+			);
 		}
-		return this.eatWikiText( mwModeConfig.tags.extLink )( stream, state );
+		if ( stream.match( /^(?:[^\s[\]{&~'<>"]|'(?!')|\{(?!\{)|~~?(?!~))+/ ) ) {
+			return this.makeLocalStyle( mwModeConfig.tags.extLink, state );
+		}
+		state.tokenize = this.inExternalLinkText.bind( this );
+		return '';
 	}
 
 	inExternalLinkText( stream, state ) {

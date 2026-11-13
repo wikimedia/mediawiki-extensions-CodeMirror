@@ -5516,11 +5516,11 @@
 			},
 			{
 				"text": "example.com",
-				"name": "mw-link-ground url mw-em"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-em"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "text",
@@ -5584,11 +5584,11 @@
 			},
 			{
 				"text": "example.com",
-				"name": "mw-link-ground url mw-em"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-em"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "in italic",
@@ -5620,11 +5620,11 @@
 			},
 			{
 				"text": "example.com",
-				"name": "mw-link-ground url mw-em"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-em"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "mixed",
@@ -5664,11 +5664,11 @@
 			},
 			{
 				"text": "example.com",
-				"name": "mw-link-ground url mw-strong mw-em"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-strong mw-em"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "both",
@@ -76798,11 +76798,11 @@
 			},
 			{
 				"text": "www.example.com/",
-				"name": "mw-link-ground url mw-strong"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-strong"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "Example",
@@ -76898,11 +76898,11 @@
 			},
 			{
 				"text": "www.wikipedia2.org/",
-				"name": "mw-link-ground url mw-strong"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-strong"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "Wikipedia :The Next Generation",
@@ -78821,8 +78821,12 @@
 				"name": "mw-link-ground namespace"
 			},
 			{
-				"text": "example.com/1[2345",
+				"text": "example.com/1",
 				"name": "mw-link-ground url"
+			},
+			{
+				"text": "[2345",
+				"name": "mw-link-ground labelName"
 			},
 			{
 				"text": "]",
@@ -80114,15 +80118,11 @@
 				"name": "mw-link-ground namespace"
 			},
 			{
-				"text": "www.example.com/\"hello\"",
+				"text": "www.example.com/",
 				"name": "mw-link-ground url"
 			},
 			{
-				"text": " ",
-				"name": "mw-link-ground"
-			},
-			{
-				"text": "stuff",
+				"text": "\"hello\" stuff",
 				"name": "mw-link-ground labelName"
 			},
 			{
@@ -80690,11 +80690,11 @@
 			},
 			{
 				"text": "example.com/",
-				"name": "mw-link-ground url mw-em"
+				"name": "mw-link-ground url"
 			},
 			{
 				"text": " ",
-				"name": "mw-link-ground mw-em"
+				"name": "mw-link-ground"
 			},
 			{
 				"text": "pretty ",
