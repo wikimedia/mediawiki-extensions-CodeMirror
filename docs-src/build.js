@@ -20,6 +20,7 @@ const ROOT = path.join( __dirname, '..' );
 const DOC_DIR = path.join( ROOT, 'docs' );
 const OUT_DIR = path.join( DOC_DIR, 'wikitext-styles' );
 const LIB = path.join( ROOT, 'resources', 'codemirror.bundle.lib.js' );
+const EXT_CODEMIRROR = path.join( __dirname, 'extCodeMirror.js' );
 
 // Production compiles this Less with wikimedia/less.php. This build uses less.js, so keep the
 // style sheets free of anything the two implement differently.
@@ -47,9 +48,13 @@ function loadMode() {
 	/* eslint-disable no-underscore-dangle */
 	const resolveFilename = Module._resolveFilename;
 	Module._resolveFilename = function ( request, ...args ) {
-		return request === 'ext.CodeMirror.lib' ?
-			path.join( ROOT, 'resources', 'lib', 'codemirror.bundle.lib.js' ) :
-			resolveFilename.call( this, request, ...args );
+		if ( request === 'ext.CodeMirror.lib' ) {
+			return path.join( ROOT, 'resources', 'lib', 'codemirror.bundle.lib.js' );
+		}
+		if ( request === 'ext.CodeMirror' ) {
+			return EXT_CODEMIRROR;
+		}
+		return resolveFilename.call( this, request, ...args );
 	};
 	/* eslint-enable no-underscore-dangle */
 
@@ -94,6 +99,7 @@ async function bundleDemo() {
 				// its built output, so esbuild can tree-shake. A relative alias would be
 				// resolved against each importing file, so it has to be a plugin.
 				build.onResolve( { filter: /^ext\.CodeMirror\.lib$/ }, () => ( { path: LIB } ) );
+				build.onResolve( { filter: /^ext\.CodeMirror$/ }, () => ( { path: EXT_CODEMIRROR } ) );
 			}
 		} ]
 	} );

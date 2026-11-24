@@ -139,6 +139,7 @@
 				"codemirror.indentGuides.js",
 				"codemirror.sortLines.js",
 				"codemirror.modeLoader.js",
+				"codemirror.titleSearch.js",
 				"themes/codemirror.themes.js",
 				"themes/codemirror.theme.basic-light.js",
 				"themes/codemirror.theme.basic-dark.js",

@@ -50,6 +50,7 @@ const CodeMirrorExtensionRegistry = require( './codemirror.extensionRegistry.js'
 const bracketMatching = require( './codemirror.matchbrackets.js' );
 const indentGuides = require( './codemirror.indentGuides.js' );
 const { loadLanguageSupport } = require( './codemirror.modeLoader.js' );
+const searchTitles = require( './codemirror.titleSearch.js' );
 require( './ext.CodeMirror.data.js' );
 
 /**
@@ -1946,3 +1947,4 @@ class CodeMirror {
  */
 module.exports = CodeMirror;
 module.exports.loadLanguageSupport = loadLanguageSupport;
+module.exports.searchTitles = searchTitles;

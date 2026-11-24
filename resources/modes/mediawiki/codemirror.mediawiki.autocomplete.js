@@ -8,6 +8,7 @@ const {
 	pickedCompletion,
 	syntaxTree
 } = require( 'ext.CodeMirror.lib' );
+const { searchTitles } = require( 'ext.CodeMirror' );
 const mwModeConfig = require( './codemirror.mediawiki.config.js' );
 
 /**
@@ -33,8 +34,7 @@ const autocompleteExtension = [
 const hasTag = ( types, names ) => ( Array.isArray( names ) ? names : [ names ] )
 	.some( ( name ) => types.has( mwModeConfig.tags[ name ] ) );
 
-const api = new mw.Api( { parameters: { formatversion: 2 } } ),
-	title = mw.config.get( 'wgPageName' );
+const title = mw.config.get( 'wgPageName' );
 
 /**
  * Get suggestions for wiki links.
@@ -50,12 +50,11 @@ const linkSuggestFactory = ( context, search, namespace = 0, subpage = false ) =
 	if ( subpage ) {
 		search = title + search;
 	}
-	api.abort();
-	const request = api.get( { action: 'opensearch', search, namespace, limit: 10 } );
+	const request = searchTitles( search, namespace );
 	// A slow request holds up the next one, so stop it as soon as the user types again.
 	context.addEventListener( 'abort', () => request.abort(), { onDocChange: true } );
 	return request
-		.then( ( [ , pages ] ) => {
+		.then( ( pages ) => {
 			if ( subpage ) {
 				const { length } = title;
 				return pages.map( ( page ) => page.slice( length ) );
