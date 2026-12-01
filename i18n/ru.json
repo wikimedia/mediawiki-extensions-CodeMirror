@@ -63,5 +63,5 @@
 	"codemirror-unfold": "развернуть",
 	"codemirror-folded-code": "свёрнутый код",
 	"prefs-accessibility": "Доступность",
-	"prefs-syntax-highlighting": "Подсвечивать синтаксис"
+	"prefs-syntax-highlighting": "Подсветка синтаксиса"
 }
