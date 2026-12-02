@@ -3,6 +3,9 @@ const { abusefilterLanguage, abusefilter } = require( '../../lib/codemirror.bund
 const CodeMirrorMode = require( '../codemirror.mode.js' );
 const CodeMirrorAbuseFilterValidator = require( './codemirror.abusefilter.validator.js' );
 
+const encoder = new TextEncoder(),
+	decoder = new TextDecoder();
+
 /**
  * Converts an API response into a CodeMirror diagnostic.
  *
@@ -13,7 +16,27 @@ const CodeMirrorAbuseFilterValidator = require( './codemirror.abusefilter.valida
  * @private
  */
 const convertDiagnostic = ( obj, severity, doc ) => {
-	const pos = Math.min( obj.character, doc.length );
+	const encoded = encoder.encode( doc.toString() );
+	let byteOffset = obj.character;
+
+	// T446441: The API returns the offset in bytes, but CodeMirror uses character offsets.
+	while (
+		byteOffset > 0 &&
+		// If the current byte offset falls within a multibyte character, move it back
+		// to the character's first byte.
+		// - UTF-8 leading bytes = 11xxxxxx (0xC0)
+		// - UTF-8 continuation bytes = 10xxxxxx (0x80)
+		( encoded[ byteOffset ] & 0xC0 ) === 0x80 // eslint-disable-line no-bitwise
+	) {
+		byteOffset--;
+	}
+
+	// Decode the bytes preceding the offset and use the resulting string's length
+	// to obtain the corresponding UTF-16 code-unit offset.
+	const pos = Math.min(
+		decoder.decode( encoded.subarray( 0, byteOffset ) ).length,
+		doc.length
+	);
 	return {
 		severity,
 		source: 'AbuseFilter',
