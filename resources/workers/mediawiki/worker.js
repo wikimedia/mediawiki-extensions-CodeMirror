@@ -54,6 +54,17 @@ const rules = {
 			unknownImageParameter: 0
 		}
 	],
+	'no-ignored': [
+		2,
+		{
+			fragment: 1,
+			galleryComment: 0,
+			galleryNoImage: 1,
+			include: 1,
+			nonWordAttributes: 1,
+			redirect: 1
+		}
+	],
 	'required-attr': 0,
 	'syntax-like': 0,
 	'unmatched-tag': 0

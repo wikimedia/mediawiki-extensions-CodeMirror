@@ -11,6 +11,10 @@ const passCases = [
 	{
 		title: 'leading spaces in <inputbox>',
 		input: '<inputbox>\n type=create\n</inputbox>'
+	},
+	{
+		title: 'comment in <gallery>',
+		input: '<gallery>\nFile:Foobar.jpg|<!--test-->123\nFile:Foobar.jpg<!--test-->\nFile:Foobar.jpg<!--te|st-->\n</gallery>'
 	}
 ];
 

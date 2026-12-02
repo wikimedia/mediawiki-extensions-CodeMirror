@@ -648,7 +648,7 @@ class CodeMirrorMediaWiki extends CodeMirrorMode {
 			this.toEatImageParameters( stream, state );
 			return this.makeLocalStyle( mwModeConfig.tags.linkDelimiter, state );
 		}
-		if ( stream.match( /^\s*[^\s|&{]+/ ) || stream.eatSpace() ) {
+		if ( stream.match( /^\s*(?:[^\s|&<]|<(?!!--))+/ ) || stream.eatSpace() ) {
 			return this.makeStyle(
 				`${ mwModeConfig.tags.linkPageName } ${ mwModeConfig.tags.pageName }`,
 				state
