@@ -21,6 +21,13 @@ class CodeMirrorWorker {
 		 * @internal
 		 */
 		this.queue = [];
+		/**
+		 * Whether the worker is currently dequeuing callbacks.
+		 *
+		 * @type {Promise|false}
+		 * @internal
+		 */
+		this.dequeueing = false;
 	}
 
 	/**
@@ -34,9 +41,7 @@ class CodeMirrorWorker {
 				mw.config.get( 'wgExtensionAssetsPath' )
 			}/CodeMirror/resources/workers/${ this.mode }/worker.min.js` );
 			workers.set( this.mode, worker );
-			for ( const callback of this.queue ) {
-				callback( this );
-			}
+			this.dequeue();
 
 			if ( mw.config.get( 'cmDebug' ) ) {
 				window[ `${ this.mode }Worker` ] = worker;
@@ -44,6 +49,41 @@ class CodeMirrorWorker {
 		}
 
 		return workers.get( this.mode );
+	}
+
+	/**
+	 * Dequeue the callbacks for the worker.
+	 *
+	 * @return {Promise}
+	 * @private
+	 */
+	dequeue() {
+		if ( this.dequeueing ) {
+			return this.dequeueing;
+		}
+		if ( this.queue.length === 0 ) {
+			return Promise.resolve();
+		}
+		let resolve;
+		this.dequeueing = new Promise( ( r ) => {
+			// Make the promise; keep its resolve function for later
+			resolve = r;
+		} );
+		( async () => {
+			// The loop is started after this.dequeueing is set.
+			while ( this.queue.length ) {
+				const callback = this.queue.shift();
+				try {
+					await callback( this );
+				} catch ( e ) {
+					mw.log.error( e );
+				}
+			}
+			this.dequeueing = false;
+			// Tell everyone waiting that the loop is done.
+			resolve();
+		} )();
+		return this.dequeueing;
 	}
 
 	/**
@@ -74,7 +114,8 @@ class CodeMirrorWorker {
 	 * @param {EditorView} view
 	 * @return {Promise}
 	 */
-	lint( view ) {
+	async lint( view ) {
+		await this.dequeue();
 		return this.getFeedback( 'lint', view.state.doc );
 	}
 
@@ -179,14 +220,15 @@ class CodeMirrorWorker {
 
 	/**
 	 * Add a callback to be called when the worker is loaded.
+	 * Never use this method to queue a linting operation; use {@link CodeMirrorWorker#lint}
+	 * instead.
 	 *
 	 * @param {Function} callback
 	 */
 	onload( callback ) {
+		this.queue.push( callback );
 		if ( workers.has( this.mode ) ) {
-			callback( this );
-		} else {
-			this.queue.push( callback );
+			this.dequeue();
 		}
 	}
 
