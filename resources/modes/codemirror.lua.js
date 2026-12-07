@@ -110,6 +110,10 @@ const map = {
 			dumpObject: 2,
 			log: 2,
 			logObject: 2,
+			date: {
+				getCurrentDate: 2,
+				new: 2
+			},
 			hash: {
 				hashValue: 2,
 				listAlgorithms: 2
@@ -455,6 +459,12 @@ class CodeMirrorLua extends CodeMirrorMode {
 					arg: { other_fields: true }, // eslint-disable-line camelcase
 					mw: {
 						fields: {
+							date: {
+								fields: {
+									getCurrentDate: {},
+									new: {}
+								}
+							},
 							site: {
 								fields: {
 									wikiId: {},

@@ -65,6 +65,10 @@ describe( 'Lua autocompletion', () => {
 				{ label: 'usersInGroup', type: 'function' }
 			]
 		);
+		test(
+			'mw.date.get',
+			[ { label: 'getCurrentDate', type: 'function' } ]
+		);
 	} );
 	it( 'should autocomplete after a length operator', () => {
 		test(
