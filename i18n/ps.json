@@ -36,7 +36,7 @@
 	"codemirror-prefs-linewrapping": "کرښو پېچل",
 	"codemirror-prefs-lint": "پټۍ کوډ",
 	"codemirror-prefs-lint-all": "ټولې پټ‌ساتنې",
-	"codemirror-prefs-lint-api": "$1 (د کاريال‌مخبڼې‌بهير له‌خوا پرمخ وړل شوی)",
+	"codemirror-prefs-lint-api": "$1 (د کاريال‌بهير‌مخبڼې له‌خوا پرمخ وړل شوی)",
 	"codemirror-prefs-lint-browser": "$1 (ښوونگر کې)",
 	"codemirror-prefs-lint-wikilint": "ويکي‌پټ‌ساتنه",
 	"codemirror-prefs-lint-parsoid": "ټوټه",
