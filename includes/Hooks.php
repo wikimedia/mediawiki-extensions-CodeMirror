@@ -3,7 +3,6 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\Extension\CodeMirror;
 
-use InvalidArgumentException;
 use MediaWiki\Config\Config;
 use MediaWiki\EditPage\EditPage;
 use MediaWiki\Extension\CodeMirror\Hooks\HookRunner;
@@ -159,15 +158,9 @@ class Hooks implements
 		if ( !$extensionRegistry->isLoaded( 'Gadgets' ) || !$this->gadgetRepo ) {
 			return false;
 		}
-		$conflictingGadgets = array_intersect( $this->conflictingGadgets, $this->gadgetRepo->getGadgetIds() );
-		foreach ( $conflictingGadgets as $conflictingGadget ) {
-			try {
-				if ( $this->gadgetRepo->getGadget( $conflictingGadget )->isEnabled( $user ) ) {
-					return true;
-				}
-			} catch ( InvalidArgumentException ) {
-				// Safeguard for an invalid gadget ID; treat as gadget not enabled.
-				continue;
+		foreach ( $this->conflictingGadgets as $conflictingGadget ) {
+			if ( $this->gadgetRepo->getGadgetById( $conflictingGadget )?->isEnabled( $user ) ) {
+				return true;
 			}
 		}
 		return false;

@@ -44,6 +44,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$conds = array_merge( [
 			'module' => null,
 			'gadget' => null,
+			'gadgetExists' => true,
 			'contentModel' => CONTENT_MODEL_WIKITEXT,
 			'contentModelAfterHook' => null,
 			Hooks::OPTION_USE_CODEMIRROR => true,
@@ -81,17 +82,18 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		if ( $conds['gadget'] ) {
 			$this->markTestSkippedIfExtensionNotLoaded( 'Gadgets' );
 
-			$gadgetMock = $this->createMock( Gadget::class );
-			$gadgetMock->expects( $this->once() )
-				->method( 'isEnabled' )
-				->willReturn( true );
+			$gadgetMock = null;
+			if ( $conds['gadgetExists'] ) {
+				$gadgetMock = $this->createMock( Gadget::class );
+				$gadgetMock->expects( $this->once() )
+					->method( 'isEnabled' )
+					->willReturn( true );
+			}
 			$gadgetRepoMock = $this->createMock( GadgetRepo::class );
 			$gadgetRepoMock->expects( $this->once() )
-				->method( 'getGadget' )
+				->method( 'getGadgetById' )
+				->with( $conds['gadget'] )
 				->willReturn( $gadgetMock );
-			$gadgetRepoMock->expects( $this->once() )
-				->method( 'getGadgetIds' )
-				->willReturn( [ $conds['gadget'] ] );
 		}
 
 		$modulesLoaded = [];
@@ -265,6 +267,10 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		yield 'WikiEditor, WikEd enabled' => [
 			[ Hooks::OPTION_USE_WIKIEDITOR => true, 'gadget' => 'wikEd' ],
 			[]
+		];
+		yield 'WikiEditor, WikEd missing' => [
+			[ Hooks::OPTION_USE_WIKIEDITOR => true, 'gadget' => 'wikEd', 'gadgetExists' => false ],
+			[ ...$cmDefaultModules, 'ext.CodeMirror.mode.mediawiki', 'ext.CodeMirror.WikiEditor' ]
 		];
 		yield 'preference false, WikiEditor' => [
 			[ Hooks::OPTION_USE_WIKIEDITOR => true, Hooks::OPTION_USE_CODEMIRROR => false ],
