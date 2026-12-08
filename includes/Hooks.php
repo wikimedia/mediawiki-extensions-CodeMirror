@@ -123,15 +123,10 @@ class Hooks implements
 	 * Ultimately ::loadInitModules() decides which module(s) get loaded.
 	 *
 	 * @param OutputPage $out
-	 * @param ExtensionRegistry|null $extensionRegistry Overridden in tests.
 	 * @param bool $supportWikiEditor
 	 * @return bool
 	 */
-	public function shouldLoadCodeMirror(
-		OutputPage $out,
-		?ExtensionRegistry $extensionRegistry = null,
-		bool $supportWikiEditor = true
-	): bool {
+	public function shouldLoadCodeMirror( OutputPage $out, bool $supportWikiEditor = true ): bool {
 		$mode = $this->getMode( $out->getSkin()->getRelevantTitle() );
 		if ( $mode === null ) {
 			return false;
@@ -144,18 +139,16 @@ class Hooks implements
 			return false;
 		}
 
-		$extensionRegistry ??= ExtensionRegistry::getInstance();
 		// Disable CodeMirror if we're on an edit page with a conflicting gadget (T178348)
-		return !$this->conflictingGadgetsEnabled( $extensionRegistry, $out->getUser() );
+		return !$this->conflictingGadgetsEnabled( $out->getUser() );
 	}
 
 	/**
-	 * @param ExtensionRegistry $extensionRegistry
 	 * @param User $user
 	 * @return bool
 	 */
-	private function conflictingGadgetsEnabled( ExtensionRegistry $extensionRegistry, User $user ): bool {
-		if ( !$extensionRegistry->isLoaded( 'Gadgets' ) || !$this->gadgetRepo ) {
+	private function conflictingGadgetsEnabled( User $user ): bool {
+		if ( !$this->gadgetRepo ) {
 			return false;
 		}
 		foreach ( $this->conflictingGadgets as $conflictingGadget ) {
@@ -311,7 +304,7 @@ class Hooks implements
 			return;
 		}
 		$out = $upload->getOutput();
-		if ( $this->shouldLoadCodeMirror( $out, null, false ) ) {
+		if ( $this->shouldLoadCodeMirror( $out, false ) ) {
 			$this->loadInitModules( $out, false, [ '#wpUploadDescription' ] );
 		}
 	}
@@ -324,7 +317,7 @@ class Hooks implements
 	 */
 	public function onSpecialPageAfterExecute( $special, $subPage ): void {
 		$output = $special->getOutput();
-		if ( !$this->shouldLoadCodeMirror( $output, null, false ) ) {
+		if ( !$this->shouldLoadCodeMirror( $output, false ) ) {
 			return;
 		}
 
