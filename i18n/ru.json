@@ -198,6 +198,7 @@
 	"codemirror-wikilint-pipe-in-table": "дополнительный символ «|» в ячейке таблицы",
 	"codemirror-wikilint-remove": "убрать",
 	"codemirror-wikilint-template-in-link": "шаблон внутри цели внутренней ссылки",
+	"codemirror-wikilint-unbalanced-in-section-header": "несбалансированные $1 в заголовке раздела",
 	"codemirror-wikilint-unclosed": "незакрытый тег $1",
 	"codemirror-wikilint-unclosed-comment": "незакрытый HTML-комментарий",
 	"codemirror-wikilint-unclosed-quotes": "незакрытые кавычки",

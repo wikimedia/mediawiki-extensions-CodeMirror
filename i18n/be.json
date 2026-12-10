@@ -6,5 +6,8 @@
 		]
 	},
 	"codemirror-desc": "Забяспечвае вылучэнне колерам сінтаксісу ў рэдактары вікіразметкі",
-	"codemirror-toggle-label": "Вылучэнне сінтаксісу"
+	"codemirror-toggle-label": "Вылучэнне сінтаксісу",
+	"codemirror-toggle-label-short": "Сінтаксіс",
+	"codemirror-prefs-summary": "Вы можаце даведацца больш пра гэтую функцыю на [https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:CodeMirror старонцы даведкі].",
+	"prefs-syntax-highlighting": "Вылучэнне сінтаксісу"
 }
