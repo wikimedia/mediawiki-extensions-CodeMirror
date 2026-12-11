@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Bhsd",
+			"DVXG",
 			"Diskdance",
 			"GuoPC",
 			"Liuxinyu970226",
@@ -29,6 +30,7 @@
 	"codemirror-prefs-section-lines": "行",
 	"codemirror-prefs-section-characters": "字符",
 	"codemirror-prefs-section-code-assistance": "代码协助",
+	"codemirror-prefs-section-linting": "静态分析",
 	"codemirror-prefs-section-references": "参考资料",
 	"codemirror-prefs-section-other": "其他",
 	"codemirror-prefs-codefolding": "启用代码折叠",
