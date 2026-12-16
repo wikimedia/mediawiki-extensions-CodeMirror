@@ -4,7 +4,8 @@
 			"Bencemac",
 			"Dj",
 			"Tacsipacsi",
-			"Urbalazs"
+			"Urbalazs",
+			"Koko1998"
 		]
 	},
 	"codemirror-desc": "Szintaxiskiemelő hozzáadása a wikiszöveges szerkesztőhöz",
@@ -16,7 +17,7 @@
 	"codemirror-prefs-enable-code": "A kód szintaxiskiemelésének bekapcsolása",
 	"codemirror-prefs-enable-code-help": "JavaScript- és CSS-kódok, valamint Lua-modulok szerkesztésekor érvényes.",
 	"codemirror-prefs-title": "Szintaxiskiemelési beállítások",
-	"codemirror-prefs-help": "súgó",
+	"codemirror-prefs-help": "Súgó",
 	"codemirror-prefs-section-lines": "Sorok",
 	"codemirror-prefs-section-characters": "Karakterek",
 	"codemirror-prefs-section-code-assistance": "Kódszerkesztési segítség",
@@ -29,7 +30,7 @@
 	"codemirror-prefs-bidiisolation": "Kétirányú szöveg elkülönítése",
 	"codemirror-prefs-bracketmatching": "Zárójelpárok kiemelésének bekapcsolása",
 	"codemirror-prefs-closebrackets": "A zárójelek automatikus lezárásának bekapcsolása",
-	"codemirror-prefs-keymap": "billentyűparancsok",
+	"codemirror-prefs-keymap": "Billentyűparancsok",
 	"codemirror-prefs-linenumbering": "Sorszámok megjelenítése",
 	"codemirror-prefs-linewrapping": "Sorok tördelése",
 	"codemirror-prefs-lint": "Kód ellenőrzése",
