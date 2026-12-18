@@ -101,6 +101,7 @@
 		"less": "4.9.1",
 		"luacheck-browserify": "0.10.0",
 		"rollup": "4.59.0",
+		"rollup-plugin-license": "3.7.2",
 		"stylelint-config-wikimedia": "0.18.0",
 		"svgo": "4.1.0",
 		"vue": "3.5.43",

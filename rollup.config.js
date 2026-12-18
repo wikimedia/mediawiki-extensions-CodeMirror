@@ -1,7 +1,36 @@
 'use strict';
 
+const path = require( 'node:path' );
 const nodeResolve = require( '@rollup/plugin-node-resolve' );
 const alias = require( '@rollup/plugin-alias' );
+const license = require( 'rollup-plugin-license' );
+
+// Helper to create a per-bundle license plugin instance
+function createLicensePlugin( filename ) {
+	return license( {
+		thirdParty: {
+			multipleVersions: true,
+			output: {
+				file: path.join( __dirname, 'resources/lib', filename ),
+				encoding: 'utf-8'
+			}
+		}
+	} );
+}
+
+// Aliases match by import name, so a nested copy at a different version is never bundled.
+const sharedAliases = alias( {
+	entries: [
+		{ find: '@codemirror/autocomplete', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@codemirror/commands', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@codemirror/language', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@codemirror/lint', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@codemirror/search', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@codemirror/state', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@codemirror/view', replacement: 'ext.CodeMirror.lib' },
+		{ find: '@lezer/highlight', replacement: 'ext.CodeMirror.lib' }
+	]
+} );
 
 // Aliases match by import name, so a nested copy at a different version is never bundled.
 
@@ -14,7 +43,8 @@ module.exports = [
 			format: 'cjs'
 		},
 		plugins: [
-			nodeResolve()
+			nodeResolve(),
+			createLicensePlugin( 'codemirror.bundle.lib.LICENSE.txt' )
 		]
 	},
 
@@ -26,18 +56,7 @@ module.exports = [
 			format: 'cjs'
 		},
 		plugins: [
-			alias( {
-				entries: [
-					{ find: '@codemirror/autocomplete', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/commands', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/language', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/lint', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/search', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/state', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/view', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@lezer/highlight', replacement: 'ext.CodeMirror.lib' }
-				]
-			} ),
+			sharedAliases,
 			nodeResolve( {
 				resolveOnly: [
 					'@bhsd/browser',
@@ -56,7 +75,8 @@ module.exports = [
 					'@lezer/json',
 					'@lezer/lr'
 				]
-			} )
+			} ),
+			createLicensePlugin( 'codemirror.bundle.modes.LICENSE.txt' )
 		]
 	},
 
@@ -68,18 +88,7 @@ module.exports = [
 			format: 'cjs'
 		},
 		plugins: [
-			alias( {
-				entries: [
-					{ find: '@codemirror/autocomplete', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/commands', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/language', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/lint', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/search', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/state', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/view', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@lezer/highlight', replacement: 'ext.CodeMirror.lib' }
-				]
-			} ),
+			sharedAliases,
 			nodeResolve( {
 				resolveOnly: [
 					'@codemirror/lang-angular',
@@ -127,7 +136,8 @@ module.exports = [
 					'lezer-elixir',
 					'lezer-r'
 				]
-			} )
+			} ),
+			createLicensePlugin( 'codemirror.bundle.modes.extended.LICENSE.txt' )
 		]
 	},
 
@@ -139,25 +149,15 @@ module.exports = [
 			format: 'cjs'
 		},
 		plugins: [
-			alias( {
-				entries: [
-					{ find: '@codemirror/autocomplete', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/commands', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/language', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/lint', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/search', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/state', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@codemirror/view', replacement: 'ext.CodeMirror.lib' },
-					{ find: '@lezer/highlight', replacement: 'ext.CodeMirror.lib' }
-				]
-			} ),
+			sharedAliases,
 			nodeResolve( {
 				resolveOnly: [
 					'@bhsd/lezer-abusefilter',
 					'@lezer/common',
 					'@lezer/lr'
 				]
-			} )
+			} ),
+			createLicensePlugin( 'codemirror.bundle.abusefilter.LICENSE.txt' )
 		]
 	}
 ];
