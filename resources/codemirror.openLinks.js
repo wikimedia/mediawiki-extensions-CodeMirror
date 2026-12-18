@@ -11,7 +11,7 @@ const isMac = platform === 'mac' || platform === 'ipad' || platform === 'iphone'
  * @private
  */
 function toggleOpenLinks( toggle ) {
-	for ( const dom of document.querySelectorAll( '.cm-content' ) ) {
+	for ( const dom of document.querySelectorAll( '.cm-content[ data-open-links ]' ) ) {
 		// Use .add() and .remove() instead of .toggle() for safe measure.
 		dom.classList[ toggle ? 'add' : 'remove' ]( 'cm-mw-open-links' );
 	}

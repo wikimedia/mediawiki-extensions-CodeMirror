@@ -16,10 +16,6 @@
 		.darkmode( color, @wikitext-formatting-color-dark );
 	}
 
-	.cm-mw-pagename:hover {
-		text-decoration: @text-decoration-underline;
-	}
-
 	.cm-mw-skipformatting {
 		background-color: @skip-formatting-color;
 	}
@@ -266,28 +262,33 @@
 	}
 }
 
-.cm-mw-open-links[ data-open-links ] {
-	.cm-mw-template-name:hover,
-	.cm-mw-link-pagename:hover,
-	/* Visually combine external links and protocols during Mod + click */
-	.cm-mw-extlink-protocol:hover,
-	.cm-mw-extlink:hover,
-	.cm-mw-extlink-protocol:hover + .cm-mw-extlink,
-	.cm-mw-free-extlink-protocol:hover,
-	.cm-mw-free-extlink:hover,
-	.cm-mw-free-extlink-protocol:hover + .cm-mw-free-extlink,
-	.cm-mw-parserfunction.cm-mw-pagename:hover,
-	.cm-mw-ext-templatestyles.cm-mw-pagename:hover {
-		color: @color-progressive--hover;
-		cursor: @cursor-base--hover;
+.cm-mw-pagename:hover,
+/* Visually combine external links and protocols during Mod + click */
+.cm-mw-extlink:hover,
+.cm-mw-extlink-protocol:hover,
+.cm-mw-extlink-protocol:hover + .cm-mw-extlink,
+.cm-mw-free-extlink:hover,
+.cm-mw-free-extlink-protocol:hover,
+.cm-mw-free-extlink-protocol:hover + .cm-mw-free-extlink {
+	.cm-content[ data-open-links ] & {
 		text-decoration: @text-decoration-underline;
 	}
 
-	// Separate rule in case :has is not selected.
-	.cm-mw-extlink-protocol:has( + .cm-mw-extlink:hover ),
-	.cm-mw-free-extlink-protocol:has( + .cm-mw-free-extlink:hover ) {
+	.cm-editor .cm-content.cm-mw-open-links & {
 		color: @color-progressive--hover;
 		cursor: @cursor-base--hover;
+	}
+}
+
+/* Separate rule in case :has is not supported */
+.cm-mw-extlink-protocol:has( + .cm-mw-extlink:hover ),
+.cm-mw-free-extlink-protocol:has( + .cm-mw-free-extlink:hover ) {
+	.cm-content[ data-open-links ] & {
 		text-decoration: @text-decoration-underline;
+	}
+
+	.cm-editor .cm-content.cm-mw-open-links & {
+		color: @color-progressive--hover;
+		cursor: @cursor-base--hover;
 	}
 }
