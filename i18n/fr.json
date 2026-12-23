@@ -17,7 +17,8 @@
 			"Thibaut120094",
 			"Trizek (WMF)",
 			"Verdy p",
-			"Wladek92"
+			"Wladek92",
+			"Urhixidur"
 		]
 	},
 	"codemirror-desc": "Fournit une mise en évidence de la syntaxe dans l’éditeur de wikicode",
@@ -73,8 +74,8 @@
 	"codemirror-all": "Tous",
 	"codemirror-all-tooltip": "Sélectionner toutes les correspondances",
 	"codemirror-match-case": "Respecter la casse",
-	"codemirror-regexp": "Expression régulière",
-	"codemirror-regexp-invalid": "Expression régulière non valide",
+	"codemirror-regexp": "Expression régulière (rationnelle)",
+	"codemirror-regexp-invalid": "Expression régulière (rationnelle) non valide",
 	"codemirror-by-word": "Mot complet",
 	"codemirror-replace": "Remplacer",
 	"codemirror-replace-placeholder": "Remplacer",
