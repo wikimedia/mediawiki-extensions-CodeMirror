@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-codemirror-validate-summary": "ݙتے ڳئے مواد وچ تصدیق دیاں غلطیاں ڳولو",
+	"apihelp-codemirror-validate-param-content": "توثیق کرݨ آلا متن مواد",
+	"apihelp-codemirror-validate-param-contentmodel": "مواد ماڈل",
+	"apihelp-codemirror-validate-param-title": "صفحے دا ناں جیندے نال مواد جڑیا ہے۔",
+	"apihelp-codemirror-validate-example": "ڳولو جو <code>h2 {color: red}</code> sanitized-css کیتے درست ہے"
+}

@@ -1,0 +1,9 @@
+{
+	"@metadata": {
+		"authors": [
+			"GpieroMW"
+		]
+	},
+	"apihelp-codemirror-validate-param-contentmodel": "Modello di contenuto",
+	"apihelp-codemirror-validate-param-title": "Titolo della pagina a cui appartiene il contenuto."
+}
