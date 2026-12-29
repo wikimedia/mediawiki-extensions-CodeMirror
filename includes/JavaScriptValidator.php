@@ -75,11 +75,11 @@ class JavaScriptValidator extends BaseValidator {
 			}
 		}
 
-		$pagesToValidate = $this->wanCache->getWithSetCallback(
-			self::PAGES_CACHE_KEY,
-			$this->wanCache::TTL_HOUR,
-			$this->fetchPagesRequiringValidation( ... ),
-		);
+		$pagesToValidate = $this->wanCache->buildGetWithSetCallback()
+			->rawKey( self::PAGES_CACHE_KEY )
+			->keepForAnHour()
+			->callback( $this->fetchPagesRequiringValidation( ... ) )
+			->fetch();
 
 		return in_array( $title->getDBkey(), $pagesToValidate[$title->getNamespace()] ?? [], true );
 	}
