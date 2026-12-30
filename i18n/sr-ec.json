@@ -24,6 +24,7 @@
 	"codemirror-prefs-specialchars": "Прикажи посебне знакове",
 	"codemirror-prefs-whitespace": "Истакни беле просторе",
 	"codemirror-prefs-reset": "Подразумевано",
+	"codemirror-prefs-theme": "Тема",
 	"codemirror-close": "Затвори",
 	"codemirror-find": "Пронађи",
 	"codemirror-next": "Пронађи следеће",
@@ -76,5 +77,6 @@
 	"prefs-syntax-highlighting": "Истицање синтаксе",
 	"codemirror-wikilint-close": "затвори",
 	"codemirror-wikilint-remove": "уклони",
-	"codemirror-ve-limit-exceeded-info": "Више информација"
+	"codemirror-ve-limit-exceeded-info": "Више информација",
+	"codemirror-we-group-sort": "Поређај"
 }
