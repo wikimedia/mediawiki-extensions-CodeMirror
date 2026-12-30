@@ -7,7 +7,7 @@ use MediaWiki\Extension\Scribunto\Engines\LuaCommon\LuaEngine;
 use MediaWiki\Extension\Scribunto\Engines\LuaCommon\LuaModule;
 use MediaWiki\Extension\Scribunto\ScribuntoException;
 use MediaWiki\Language\MessageLocalizer;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 
 class ScribuntoValidator extends BaseValidator {

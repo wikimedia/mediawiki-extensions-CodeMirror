@@ -3,7 +3,7 @@
 namespace MediaWiki\Extension\CodeMirror;
 
 use MediaWiki\Language\MessageLocalizer;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 abstract class BaseValidator implements MessageLocalizer {
 

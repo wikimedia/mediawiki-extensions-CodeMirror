@@ -3,9 +3,9 @@
 namespace MediaWiki\Extension\CodeMirror;
 
 use MediaWiki\Context\IContextSource;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\ResourceLoader as RL;
 use MediaWiki\Skin\SkinFactory;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserGroupManager;
 use Peast\Peast;
