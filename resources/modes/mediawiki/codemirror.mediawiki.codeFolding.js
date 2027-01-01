@@ -274,6 +274,8 @@ const execute = ( view, effects, anchor ) => {
 		if ( tooltip ) {
 			tooltip.remove();
 		}
+		// CodeMirror adds all folds of a transaction at once, so they must be in document order.
+		effects.sort( ( a, b ) => a.value.from - b.value.from );
 		// Fold and update the cursor position
 		view.dispatch( { effects, selection: { anchor } } );
 		return true;

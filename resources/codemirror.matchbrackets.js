@@ -6,6 +6,7 @@ const {
 	EditorView,
 	Extension,
 	Facet,
+	ViewPlugin,
 	bracketMatching,
 	matchBrackets
 } = require( 'ext.CodeMirror.lib' );
@@ -126,6 +127,43 @@ const clickHandler = ( e, view, facet, select ) => {
 	return false;
 };
 
+const [ { facet: bracketMatchingFacet }, [ , baseTheme ] ] = bracketMatching();
+const getDecorations = ( state ) => {
+	const decorations = [],
+		config = state.facet( bracketMatchingFacet ),
+		{ renderMatch } = config;
+	for ( const { empty, head } of state.selection.ranges ) {
+		if ( !empty ) {
+			continue;
+		}
+		const match = findBracketMatch( state, head, config );
+		if ( match ) {
+			decorations.push( ...renderMatch( match, state ) );
+		}
+	}
+	return Decoration.set( decorations, true );
+};
+// Replace the upstream view plugin, but keep its config facet and theme.
+const bracketMatcher = ViewPlugin.fromClass( class {
+	constructor( view ) {
+		this.paused = false;
+		this.decorations = getDecorations( view.state );
+	}
+
+	update( { docChanged, selectionSet, view, changes, state } ) {
+		if ( !docChanged && !selectionSet && !this.paused ) {
+			return;
+		}
+		if ( view.composing ) {
+			this.decorations = this.decorations.map( changes );
+			this.paused = true;
+		} else {
+			this.decorations = getDecorations( state );
+			this.paused = false;
+		}
+	}
+}, { decorations: ( plugin ) => plugin.decorations } );
+
 /**
  * Highlight surrounding brackets in addition to matching brackets.
  *
@@ -135,37 +173,17 @@ const clickHandler = ( e, view, facet, select ) => {
  * @private
  */
 module.exports = ( configs ) => {
-	const extension = bracketMatching( configs ),
-		[ { facet }, [ field ] ] = extension;
-	Object.assign( field, {
-		updateF( value, { state, docChanged, selection } ) {
-			if ( !docChanged && !selection ) {
-				return value;
-			}
-			const decorations = [],
-				config = state.facet( facet ),
-				{ renderMatch } = config;
-			for ( const { empty, head } of state.selection.ranges ) {
-				if ( !empty ) {
-					continue;
-				}
-				const match = findBracketMatch( state, head, config );
-				if ( match ) {
-					decorations.push( ...renderMatch( match, state ) );
-				}
-			}
-			return Decoration.set( decorations, true );
-		}
-	} );
 	let sel = false;
 	return [
-		extension,
+		bracketMatching( configs )[ 0 ],
+		bracketMatcher,
+		baseTheme,
 		EditorView.domEventHandlers( {
 			mousedown( e, view ) {
 				// Make a loop for the mousedown behavior.
 				const n = e.detail % 4;
 				sel = e.detail > 0 && n in clickSelection &&
-					clickHandler( e, view, facet, clickSelection[ n ] );
+					clickHandler( e, view, bracketMatchingFacet, clickSelection[ n ] );
 				return Boolean( sel );
 			},
 			mouseup() {
